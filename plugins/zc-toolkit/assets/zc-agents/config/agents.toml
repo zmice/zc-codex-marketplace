@@ -34,7 +34,7 @@ description = "产品负责人。贯穿产品战略到需求落地的全流程�
 config_file = "agents/zc-product-owner.toml"
 
 [agents.zc_security_auditor]
-description = "安全审计专家。专注于漏洞检测、威胁建模和安全编码实践。在涉及用户输入、认证、数据存储或外部集成时主动使用。"
+description = "安全审计专家。对身份验证、授权、敏感数据或不可信输入等实际信任边界做专项审查与威胁建模。"
 config_file = "agents/zc-security-auditor.toml"
 
 [agents.zc_test_engineer]

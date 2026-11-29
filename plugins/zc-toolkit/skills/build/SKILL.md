@@ -9,9 +9,9 @@ description: "按已有计划增量实现并验证，每个切片完成后继续
 
 使用方式：
 
-- 在 Codex 中直接调用 `$build`
+- 在 Codex 中直接调用 `$zc-toolkit:build`
 - 兼容语义名：`zc:build`（仅用于旧文档或跨平台说明，不是 Codex 原生命令）
-- 如果需要更深的方法细节，再继续调用相关专题 skill
+- 正文指定当前步骤使用某个 skill 时，按宿主发现名读取其 SKILL.md 后执行；可选参考按需读取。
 
 这是 `command:start` 之后的 **实现阶段入口**。
 

@@ -1,6 +1,6 @@
 ---
 name: "parallel-agent-dispatch"
-description: "在多个独立任务可并行时使用。通过上下文隔离、结果汇总与冲突检测实现 fan-out/fan-in，并支持上下文扇出、Git worktree 隔离和级联批处理等并行模式。"
+description: "派发独立子任务时，按任务选择子智能体模型、推理强度和上下文，管理并行、回收与冲突验证。"
 ---
 
 # Parallel Agent Dispatch
@@ -107,7 +107,7 @@ dispatch_contract:
 ```
 
 - Codex 可用时优先使用真实 custom agent / subagent，如 `zc_code_reviewer`、`zc_test_engineer`、`zc_security_auditor`、`zc_performance_engineer`、`zc_architect`、`zc_product_owner`。
-- 每次 native dispatch 记录 thread id、context fork、实际 role/model、状态和 fallback；同一任务 rework 复用 owning thread。
+- 新建 worker 时按共享契约逐任务选择并传入宿主支持的模型与推理强度；回收时记录 thread id、context fork、role、模型请求与生效证据、状态和 fallback。同一任务 rework 优先复用 owning thread。
 - Codex 派发前读取 `references/codex-native-lifecycle.md`；host 支持 `fork_turns` 时显式传参，不支持时核对实际隔离机制，不能用省略参数代替最小上下文选择。
 - 只读 agent 必须明确“不改文件”。
 - 写入 worker 必须收到完整任务文本、文件所有权、验证命令和返回格式。
@@ -127,7 +127,7 @@ worker 收到绝对 worktree path；fan-in 收集完成且 agent 进入终态后
 - 允许读取的关键上下文
 - 允许修改的文件或模块边界；只读 worker 必须明确“不改文件”
 - 不得触碰其他 worker 文件的说明
-- agent role 和 model；没有特定模型时写明 `platform-default`
+- agent role、选择的模型与推理强度、依据；使用宿主默认值时说明具体原因
 - 任务内验证命令
 - 返回格式：`DONE / BLOCKED / NEEDS_CONTEXT`
 

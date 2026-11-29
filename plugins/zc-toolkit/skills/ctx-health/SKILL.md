@@ -9,9 +9,9 @@ description: "管理和刷新对话上下文，防止长会话质量下降，执
 
 使用方式：
 
-- 在 Codex 中直接调用 `$ctx-health`
+- 在 Codex 中直接调用 `$zc-toolkit:ctx-health`
 - 兼容语义名：`zc:ctx-health`（仅用于旧文档或跨平台说明，不是 Codex 原生命令）
-- 如果需要更深的方法细节，再继续调用相关专题 skill
+- 正文指定当前步骤使用某个 skill 时，按宿主发现名读取其 SKILL.md 后执行；可选参考按需读取。
 
 这是 `command:start` 评估后进入的专项入口：当任务核心不是继续实现，而是先修复会话上下文质量时，转到 `ctx-health`。
 

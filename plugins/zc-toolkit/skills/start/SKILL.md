@@ -9,9 +9,9 @@ description: "统一任务开始入口。用于先评估任务类型、清晰度
 
 使用方式：
 
-- 在 Codex 中直接调用 `$start`
+- 在 Codex 中直接调用 `$zc-toolkit:start`
 - 兼容语义名：`zc:start`（仅用于旧文档或跨平台说明，不是 Codex 原生命令）
-- 如果需要更深的方法细节，再继续调用相关专题 skill
+- 正文指定当前步骤使用某个 skill 时，按宿主发现名读取其 SKILL.md 后执行；可选参考按需读取。
 
 按当前目标、阶段和风险选择 workflow，并进入实际可执行的下一步。已有清晰任务和上下文时直接推进，不为分诊先读完整仓库。
 
@@ -41,8 +41,8 @@ description: "统一任务开始入口。用于先评估任务类型、清晰度
 
 多个信号同时出现时，以用户当前交付目标为准：
 
-1. 显式 review findings：进入 `review-closure`；要求修复反馈时用 `review-response-and-resolution`。
-2. CI 失败、错误日志或可复现异常：进入 `bugfix`。
+1. 以用户要的产物定范围。附日志但只要交接文档，进入 `command:doc`；只审指定 diff，进入 `command:quality-review`。已收到具体审查意见，要复核或落实时用 `skill:review-response-and-resolution`，按用户授权决定是否修改。
+2. 用户要定位或修复 CI 失败、错误日志对应的故障或可复现异常时，进入 `bugfix`。
 3. 上游更新、依赖升级或陌生能力吸收：先 `investigation` 获取当前证据，再决定内容或实现改动。
 4. 文档误导：仅文案进入 `docs-release`；暴露实现不一致则先 `bugfix`。
 5. 新功能：目标与验收明确才进入 `full-delivery`；否则先 `product-analysis`。
@@ -51,7 +51,7 @@ description: "统一任务开始入口。用于先评估任务类型、清晰度
 
 ### 阶段内切入
 
-- `product-analysis`：探索用 `idea` / `brainstorming-and-design`；规格用 `spec`；评审用 `plan-review`。
+- `product-analysis`：点子发散用 `idea`，范围与验收由产品分析收敛。有具体设计取舍用 `brainstorming-and-design`；要把已定方向写成规格用 `spec`；评审已有产物用 `plan-review`。
 - `full-delivery`：已有 spec 用 `task-plan`；已有可执行 plan 用 `build`；待审查用 `quality-review`；待验证用 `verify`。
 - `review-closure`：反馈修复用 `review-response-and-resolution`，保留 finding 与回归证据。
 - `docs-release`：发布准备可用 `ship`，发布动作按已有授权边界执行。
@@ -90,6 +90,7 @@ agent_opportunity:
 - dispatch_now: yes | no
 - dispatch_evidence:
 - agents:
+- model_selection: 每个子任务的模型、推理强度与依据，使用宿主默认值时说明原因
 - ownership:
 - fan-in:
 - loop_budget: 轮数与 stop condition

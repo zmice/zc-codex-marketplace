@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "pluginId": "zc-toolkit@zc-toolkit",
-  "pluginVersion": "0.13.1",
-  "contentFingerprint": "4f304d5f2a519ac38ffd2a18d9bfef407725f8d7978a25b99a4a30c3c493a253",
+  "pluginVersion": "0.14.0",
+  "contentFingerprint": "cab77248dc033321127129be83d8caad187945deff6f8379fec039961fe6099a",
   "config": {
     "path": "config/agents.toml",
-    "sha256": "7d354d06ddbd8fba985728477cc1054c99b1e583bcaaa49001d8fa92f30bbdeb"
+    "sha256": "5dffc682c3c3d323be4a061fc44b6f8e452211098a23e5b453f08f0e338c4d23"
   },
   "agents": [
     {
@@ -21,12 +21,12 @@
     {
       "name": "zc_code_reviewer",
       "path": "agents/zc-code-reviewer.toml",
-      "sha256": "153ac087c70579cedc17e0311e5fb22010a2e773efb2d56ff9ec18f24dd04247"
+      "sha256": "2698d95dafbbec536674b7bb2d003ef092fb7b1405a7f180c2b6f70ada549f01"
     },
     {
       "name": "zc_context_steward",
       "path": "agents/zc-context-steward.toml",
-      "sha256": "c1aeb7a990503bcf7fce04de3f904d35bdf7667136745abd6439d7f0f581feca"
+      "sha256": "34d9a95da4b9e464028c06cfd6d5a77b795c85d1e631953df07e2447baf63d50"
     },
     {
       "name": "zc_frontend_specialist",
@@ -51,7 +51,7 @@
     {
       "name": "zc_security_auditor",
       "path": "agents/zc-security-auditor.toml",
-      "sha256": "735011dc4095475af3cc962bd193b939fbe37d4793f678eb10a7b696e1aad617"
+      "sha256": "b2e1640362fc28f2d7018002db52865d6f40ffb1a72e6cbc33c1bd7b00952007"
     },
     {
       "name": "zc_test_engineer",

@@ -1,6 +1,6 @@
 ---
 name: "spec"
-description: "先澄清需求与假设，再为给定的功能或场景编写结构化技术规格说明。"
+description: "已有功能方向或需求草案，需要编写、补全结构化技术规格与可测试验收条件时使用。"
 ---
 
 # spec
@@ -9,13 +9,13 @@ description: "先澄清需求与假设，再为给定的功能或场景编写结
 
 使用方式：
 
-- 在 Codex 中直接调用 `$spec`
+- 在 Codex 中直接调用 `$zc-toolkit:spec`
 - 兼容语义名：`zc:spec`（仅用于旧文档或跨平台说明，不是 Codex 原生命令）
-- 如果需要更深的方法细节，再继续调用相关专题 skill
+- 正文指定当前步骤使用某个 skill 时，按宿主发现名读取其 SKILL.md 后执行；可选参考按需读取。
 
 这是 `command:start` 之后的 **规格定义阶段入口**。
 
-当 `command:start` 判断任务需要先澄清需求、边界和成功标准时，就从这里接力到 `spec-driven-development`。
+已有功能方向、用户产物是正式规格时，调用 `skill:spec-driven-development`。若主要问题仍是做什么产品或优先解决谁的需求，先用 `command:product-analysis`。
 
 ## 当前阶段要做什么
 

@@ -9,9 +9,9 @@ description: "将需求或 Spec 拆解为可执行的原子任务列表，并标
 
 使用方式：
 
-- 在 Codex 中直接调用 `$task-plan`
+- 在 Codex 中直接调用 `$zc-toolkit:task-plan`
 - 兼容语义名：`zc:task-plan`（仅用于旧文档或跨平台说明，不是 Codex 原生命令）
-- 如果需要更深的方法细节，再继续调用相关专题 skill
+- 正文指定当前步骤使用某个 skill 时，按宿主发现名读取其 SKILL.md 后执行；可选参考按需读取。
 
 这是 `command:start` 之后的 **任务拆解阶段入口**。
 

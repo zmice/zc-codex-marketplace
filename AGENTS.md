@@ -2,7 +2,7 @@
 
 这是 `zc-toolkit` Codex 插件的薄入口文件。
 
-它负责保留插件安装后的全局 / 项目级默认规则，并指向插件内 skill。详细方法不写在这里，完整内容都在 `plugins/zc-toolkit/skills/<skill>/SKILL.md`。
+使用 Codex 当前会话列出的技能路径读取对应 SKILL.md。插件入口使用 `$zc-toolkit:start`。
 
 ## 全局规则
 
@@ -27,15 +27,16 @@
 
 - `$zc-toolkit:product-analysis`: 将模糊需求收敛为可落地的执行方案，先明确价值、范围、验收标准，再决定是否进入完整交付。
 - `$zc-toolkit:sdd-tdd`: 启动完整的 SDD+TDD 开发流程，从需求分析到规格编写、任务拆解、TDD 增量构建和代码审查，全流程门控推进。
-- `$zc-toolkit:debug`: 使用系统化方法诊断和修复 Bug，遵循 Prove-It 模式：先复现，再定位，最后修复。
-- `$zc-toolkit:quality-review`: 对代码变更进行五维度系统化审查（正确性/可读性/架构/安全/性能），输出结构化中文审查报告。
-- `$zc-toolkit:doc`: 生成项目文档或架构决策记录（ADR），确保知识可传递。
-- `$zc-toolkit:onboard`: 系统化地理解陌生代码库，通过目录扫描、入口定位、依赖分析和模式识别快速建立全局认知。
+- `$zc-toolkit:debug`: 修复可复现故障、失败测试或异常输出时，先复现再定位和回归。仅请求审查变更时转入审查入口。
+- `$zc-toolkit:quality-review`: 审查指定行、文件或整组代码变更，按实际覆盖范围报告发现；合并评估需核对整组 diff、风险与验证证据。
+- `$zc-toolkit:doc`: 编写或更新项目说明、接口文档、故障交接或架构决策记录（ADR）。仅要求整理已有证据时，交付文档并标明待核实事项。
+- `$zc-toolkit:onboard`: 接手陌生项目时定位相关模块与测试入口；评估上游变化时，对照指定来源与现有实现或资产，给出采纳依据。
 - `$zc-toolkit:ctx-health`: 管理和刷新对话上下文，防止长会话质量下降，执行上下文健康检查并输出压缩摘要。
 
 ### 专项入口（按需召回）
 
 阶段、专项、治理与防护能力按任务需要读取下方 skills 目录中的对应 SKILL.md；入口摘要不重复展开全部描述。已授权范围内持续执行，遇到授权缺失或关键决策时再暂停。
+新建子智能体时按每项任务的难度、风险和可验证性选择模型与推理强度，在派发调用中传入宿主支持的参数。角色固定值和完整历史限制按 parallel-agent-dispatch 的原生派发说明处理。
 
 
 ## Codex 调用方式
@@ -52,8 +53,8 @@
 
 ## 详细内容在哪里
 
-- 插件 skills：`plugins/zc-toolkit/skills/<command-or-skill>/SKILL.md`
-- 插件 agents：`plugins/zc-toolkit/agents/<agent>.md`
+- 插件 skills：按当前宿主发现名 `zc-toolkit:<skill>` 查找技能文件。
+- 插件 agents：派发前核对当前宿主实际列出的角色。
 - 当前入口文件：`AGENTS.md`
 
 ## 已安装能力
